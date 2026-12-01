@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me | My Personal Website</title>
+  <style>
+    :root {
+      --green-dark: #24543b;
+      --green: #3f7955;
+      --green-mid: #6f9f79;
+      --green-light: #e7f0e5;
+      --green-pale: #f3f7ef;
+      --cream: #fbfcf7;
+      --text: #26382c;
+      --muted: #617365;
+      --white: #ffffff;
+      --shadow: 0 12px 35px rgba(36, 84, 59, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #f5f8f0, #e7f0e5);
+      line-height: 1.65;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 17px 7%;
+      background: rgba(251, 252, 247, .94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #dce8dc;
+    }
+    .brand {
+      color: var(--green-dark);
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      font-size: .95rem;
+    }
+    nav a {
+      color: var(--green-dark);
+      text-decoration: none;
+      font-weight: 650;
+      margin-left: 22px;
+      font-size: .92rem;
+    }
+    nav a:hover { color: var(--green-mid); }
+
+    .page {
+      width: min(1180px, 88%);
+      margin: 42px auto 55px;
+    }
+    .intro {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--green-dark);
+      background: #dcebdc;
+      border-radius: 30px;
+      padding: 6px 15px;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .7px;
+    }
+    h1 {
+      color: var(--green-dark);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin: 15px 0 9px;
+    }
+    .intro p { color: var(--muted); margin: 0; }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .card {
+      background: rgba(255,255,255,.92);
+      border: 1px solid #e0eade;
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      color: var(--green-dark);
+      font-size: 1.55rem;
+      margin: 0 0 16px;
+    }
+    .card h3 {
+      color: var(--green);
+      font-size: 1.08rem;
+      margin: 22px 0 6px;
+    }
+    .card p { margin: 0; color: #4e6053; }
+    .family {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .family-item {
+      background: var(--green-pale);
+      border: 1px solid #e1ebdf;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: .94rem;
+    }
+    .family-item strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .motto {
+      margin-top: 12px !important;
+      padding: 13px 16px;
+      background: var(--green-light);
+      border-left: 4px solid var(--green);
+      border-radius: 8px;
+      color: var(--green-dark) !important;
+      font-weight: 700;
+    }
+    blockquote {
+      margin: 23px 0 0;
+      padding: 17px 20px;
+      border-radius: 13px;
+      background: #edf4e9;
+      color: var(--green-dark);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .hobby-intro { margin-bottom: 18px !important; }
+    .guitar-panel {
+      background: linear-gradient(145deg, #edf5e9, #dcebdc);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 20px;
+      border: 1px solid #d5e5d4;
+    }
+    .guitar-panel h3 { margin: 0 0 5px; }
+    .guitar-panel .hint {
+      font-size: .88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .strings {
+      display: grid;
+      gap: 9px;
+    }
+    .string-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid #bcd3bd;
+      border-radius: 11px;
+      background: #fff;
+      color: var(--green-dark);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+    .string-btn:hover, .string-btn:focus-visible {
+      background: var(--green-dark);
+      color: white;
+      transform: translateY(-1px);
+      outline: none;
+    }
+    .string-btn span:last-child {
+      font-size: .82rem;
+      font-weight: 500;
+      opacity: .8;
+    }
+    .chords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 17px;
+    }
+    .chord-btn {
+      flex: 1;
+      min-width: 82px;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: var(--green);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+    .chord-btn:hover, .chord-btn:focus-visible {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+      outline: 2px solid #a8c9a9;
+      outline-offset: 2px;
+    }
+    #status {
+      min-height: 25px;
+      margin-top: 15px;
+      color: var(--green-dark);
+      font-size: .9rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    footer {
+      text-align: center;
+      padding: 22px 15px 30px;
+      color: var(--green-dark);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 800px) {
+      .columns { grid-template-columns: 1fr; }
+      .page { width: min(680px, 92%); margin-top: 28px; }
+      .card { padding: 24px; }
+    }
+    @media (max-width: 480px) {
+      nav { padding: 14px 5%; }
+      .brand { font-size: .78rem; }
+      nav a { margin-left: 11px; font-size: .82rem; }
+      .family { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">MY PERSONAL SPACE ♡</div>
+    <div>
+      <a href="#about">About</a>
+      <a href="#hobby">My Hobby</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="intro">
+      <span class="eyebrow">WELCOME TO MY WEBSITE</span>
+      <h1>Hello, I'm Lara Jane Fortuna!</h1>
+      <p>From BSIT-1C · A little space about my story, interests, and dreams.</p>
+    </header>
+
+    <section class="columns">
+      <article class="card" id="about">
+        <h2>About Me</h2>
+        <p>
+          Hi! I'm Lara Jane Fortuna, a student at Dalubhasaan ng Lungsod ng Lucena.
+          I enjoy learning new things, discovering new experiences, and growing
+          as a person. This website is a little introduction to who I am.
+        </p>
+
+        <h3>My Family Background</h3>
+        <p>My family is an important part of my life. They support and inspire me as I work toward my goals.</p>
+        <div class="family">
+          <div class="family-item"><strong>Mother</strong>Gemmalyn Fortuna</div>
+          <div class="family-item"><strong>Father</strong>Florentino Fortuna</div>
+          <div class="family-item"><strong>Brother</strong>JohnLloyd Fortuna</div>
+          <div class="family-item"><strong>Sister</strong>Lalaine Fortuna</div>
+        </div>
+
+        <h3>My Personality</h3>
+        <p>
+          I consider myself an ambivert. Sometimes I enjoy being around people,
+          while other times I appreciate having quiet moments for myself.
+          I'm still growing, learning, and exploring my interests. And learned to live my life to the fullest.
+        </p>
+        <p class="motto">My motto: “YOLO” — You Only Lived Once.</p>
+
+        <h3>My Dreams and Goals</h3>
+        <p>
+          I want to keep improving myself, achieve my goals, and make my family
+          proud. I hope to have a peaceful future, become a happy version of
+          myself, and to have a complete instrument setup in my dream house farm.
+        </p>
+
+        <blockquote>“Be yourself, embrace your journey, and never stop learning.”</blockquote>
+      </article>
+
+      <article class="card" id="hobby">
+        <h2>My Hobby: Playing Instruments</h2>
+        <p class="hobby-intro">
+          One of my favorite hobbies is playing musical instruments, especially
+          the guitar. Music is a way for me to express myself, relax, and enjoy
+          creating different melodies. Music gives me peace.
+        </p>
+
+        <div class="guitar-panel">
+          <h3>🎸 Interactive Guitar: Try to interact with my favorite hobby : )</h3>
+          <p class="hint">Tap a string or choose a chord to hear its sound.</p>
+
+          <div class="strings">
+            <button class="string-btn" onclick="playString(329.63, 'High E')"><span>1 · High E</span><span>329.63 Hz</span></button>
+            <button class="string-btn" onclick="playString(246.94, 'B')"><span>2 · B</span><span>246.94 Hz</span></button>
+            <button class="string-btn" onclick="playString(196.00, 'G')"><span>3 · G</span><span>196.00 Hz</span></button>
+            <button class="string-btn" onclick="playString(146.83, 'D')"><span>4 · D</span><span>146.83 Hz</span></button>
+            <button class="string-btn" onclick="playString(110.00, 'A')"><span>5 · A</span><span>110.00 Hz</span></button>
+            <button class="string-btn" onclick="playString(82.41, 'Low E')"><span>6 · Low E</span><span>82.41 Hz</span></button>
+          </div>
+
+          <div class="chords">
+            <button class="chord-btn" onclick="playChord('C Major', [261.63, 329.63, 392.00])">C Major</button>
+            <button class="chord-btn" onclick="playChord('G Major', [196.00, 246.94, 392.00])">G Major</button>
+            <button class="chord-btn" onclick="playChord('A Minor', [220.00, 261.63, 329.63])">A Minor</button>
+          </div>
+          <div id="status" aria-live="polite">Ready to play! ♡</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>Made by Lara Jane Villanueva Fortuna | My Personal Website</footer>
+
+  <script>
+    let audioContext;
+
+    function getAudioContext() {
+      if (!audioContext) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          document.getElementById("status").textContent = "Sorry, your browser does not support audio.";
+          return null;
+        }
+        audioContext = new AudioContextClass();
+      }
+      if (audioContext.state === "suspended") audioContext.resume();
+      return audioContext;
+    }
+
+    function playTone(frequency, startTime, duration = 1.15) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      oscillator.type = "triangle";
+      oscillator.frequency.setValueAtTime(frequency, startTime);
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.22, startTime + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+      oscillator.start(startTime);
+      oscillator.stop(startTime + duration + 0.03);
+    }
+
+    function playString(frequency, name) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      playTone(frequency, ctx.currentTime);
+      document.getElementById("status").textContent = "Playing " + name + " string ♪";
+    }
+
+    function playChord(name, notes) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      notes.forEach((frequency, index) => playTone(frequency, now + index * 0.035, 1.35));
+      document.getElementById("status").textContent = "Playing " + name + " chord ♫";
+    }
+  </script>
+</body>
+</html>
